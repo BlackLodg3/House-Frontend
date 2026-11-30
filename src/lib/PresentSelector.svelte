@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { api } from './api.js';
+  import { api } from './api_cinema.js';
   import { currentUser, view, nightSession } from './stores.js';
 
   let flatmates = [];

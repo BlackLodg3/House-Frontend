@@ -1,6 +1,6 @@
 <script>
-  import { api } from './api.js';
-  import { currentUser } from './stores.js';
+  import { authApi } from './api_auth.js';
+  import { currentUser, view } from './stores.js';
 
   let name = '';
   let password = '';
@@ -12,8 +12,9 @@
     error = '';
     loading = true;
     try {
-      const user = await api.login(name.trim(), password);
+      const user = await authApi.login(name.trim(), password);
       currentUser.login(user);
+      view.set('index');
     } catch (e) {
       error = e.message;
     } finally {

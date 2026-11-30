@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import { api } from './api.js';
+  import { api } from './api_cinema.js';
   import { currentUser, view } from './stores.js';
 
   let movies = [];
@@ -126,6 +126,8 @@
 </script>
 
 <div class="page">
+  <button class="back" on:click={() => view.set('index')}>← Torna alla home</button>
+
   <header>
     <div>
       <span class="eyebrow">Casa · Serata film</span>
@@ -133,7 +135,9 @@
     </div>
     <div class="user-badge">
       <span>{$currentUser.name}</span>
-      <button class="link" on:click={() => currentUser.logout()}>esci</button>
+      <div class="user-actions">
+        <button class="link" on:click={() => currentUser.logout()}>esci</button>
+      </div>
     </div>
   </header>
 
@@ -285,6 +289,11 @@
     gap: 0.2rem;
     color: var(--text-dim);
     font-size: 0.9rem;
+  }
+
+  .user-actions {
+    display: flex;
+    gap: 0.75rem;
   }
 
   .add-form {

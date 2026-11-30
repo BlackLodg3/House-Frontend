@@ -38,7 +38,7 @@ export const currentUser = createUserStore();
 
 // "Router" leggero a stati: evita di aggiungere una libreria di routing
 // per un'app a schermata singola con un flusso lineare.
-export const view = writable('movies'); // movies | present | wheel | winner
+export const view = writable('index'); // index | movies | upload | present | wheel | winner
 
 // Dati condivisi tra le fasi della serata: selezionati in PresentSelector,
 // consumati da Wheel e Winner.

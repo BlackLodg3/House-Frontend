@@ -1,0 +1,55 @@
+export const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
+const ERROR_TRANSLATIONS = {
+  'Flatmate not found': 'Coinquilino non trovato',
+  'Incorrect password': 'Password errata',
+  'Invalid request body': 'Richiesta non valida',
+  'Invalid request payload': 'Richiesta non valida',
+  'Missing movie_name or user_id': 'Manca il titolo del film o l\'utente',
+  'Missing user_id or movie_id': 'Dati mancanti',
+  'Missing or invalid movie_id or length': 'Durata o film non valido',
+  'At least one present user ID required': 'Seleziona almeno un presente',
+  'Missing movie_id or present_user_ids': 'Dati mancanti per assegnare il vincitore',
+  'Movie not found': 'Film non trovato',
+  'Failed to update movie length': 'Impossibile aggiornare la durata del film',
+};
+
+function translate(message) {
+  return ERROR_TRANSLATIONS[message] || message || 'Errore imprevisto';
+}
+
+async function request(path, { method = 'GET', body, baseUrl = API_ORIGIN } = {}) {
+  let res;
+  const isFormData = body instanceof FormData;
+  try {
+    res = await fetch(`${baseUrl}${path}`, {
+      method,
+      headers: isFormData ? undefined : { 'Content-Type': 'application/json' },
+      body: body !== undefined ? (isFormData ? body : JSON.stringify(body)) : undefined,
+    });
+  } catch (networkErr) {
+    throw new Error('Impossibile contattare il server. È acceso e raggiungibile?');
+  }
+
+  if (!res.ok) {
+    let message = `Errore ${res.status}`;
+    try {
+      const text = (await res.text()).trim();
+      if (text) message = text;
+    } catch (_) {
+      /* ignore */
+    }
+    throw new Error(translate(message));
+  }
+
+  const contentType = res.headers.get('content-type') || '';
+  if (contentType.includes('application/json')) {
+    return res.json();
+  }
+  return null;
+}
+
+export function createApiRequest(basePath) {
+  const baseUrl = `${API_ORIGIN}${basePath}`;
+  return (path, options = {}) => request(path, { ...options, baseUrl });
+}

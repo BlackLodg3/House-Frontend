@@ -6,13 +6,19 @@
   import Wheel from './lib/Wheel.svelte';
   import Winner from './lib/Winner.svelte';
   import StrictnessInfo from './lib/StrictnessInfo.svelte';
+  import Upload from './lib/Upload.svelte';
+  import Index from './lib/Index.svelte';
 </script>
 
 <main>
   {#if !$currentUser}
     <Login />
+  {:else if $view === 'index'}
+    <Index />
   {:else if $view === 'movies'}
     <MovieList />
+  {:else if $view === 'upload'}
+    <Upload />
   {:else if $view === 'present'}
     <PresentSelector />
   {:else if $view === 'strictness-info'}

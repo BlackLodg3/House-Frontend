@@ -1,5 +1,5 @@
 <script>
-  import { api } from './api.js';
+  import { api } from './api_cinema.js';
   import { view, nightSession } from './stores.js';
 
   const PALETTE = ['#e8b34e', '#c1443c', '#4f9d6e', '#4e7de8', '#a34ee8', '#e8874e', '#4ec6e8', '#e84e9e'];
