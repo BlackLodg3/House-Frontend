@@ -125,8 +125,9 @@
   }
 </script>
 
-<div class="page">
-  <button class="back" on:click={() => view.set('index')}>← Torna alla home</button>
+<div class="movie-list-background">
+  <div class="page">
+    <button class="back" on:click={() => view.set('index')}>← Torna alla home</button>
 
   <header>
     <div>
@@ -260,9 +261,17 @@
       Avvia la serata film
     </button>
   {/if}
+  </div>
 </div>
 
 <style>
+  .movie-list-background {
+    min-height: 100vh;
+    background:
+      linear-gradient(rgba(18, 20, 28, 0.58), rgba(18, 20, 28, 0.72)),
+      url('/blacklodge.webp') center / cover no-repeat;
+  }
+
   header {
     display: flex;
     justify-content: space-between;
@@ -513,5 +522,38 @@
   .start-btn {
     font-size: 1.05rem;
     padding: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    header {
+      align-items: flex-start;
+    }
+
+    .movie-top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .added-by {
+      white-space: normal;
+    }
+
+    .votes {
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .expand-indicator {
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+
+    .length-form {
+      flex-wrap: wrap;
+    }
+
+    .length-form input {
+      width: 100%;
+    }
   }
 </style>

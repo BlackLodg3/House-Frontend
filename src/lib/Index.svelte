@@ -4,48 +4,68 @@
   const destinations = [
     {
       view: 'movies',
+      image: '/movies.webp',
       title: 'Lista dei film',
       description: 'Sfoglia i film proposti e vota quelli che vorresti vedere.',
       label: 'Apri la lista dei film',
     },
     {
-      view: 'upload',
-      title: 'Carica un torrent',
-      description: 'Aggiungi un film alla libreria caricando il suo file .torrent.',
+      path: '/torrent',
+      image: '/james.webp',
+      title: 'Qbittorrent',
+      description: 'Vai alla webgui di qbittorrent',
       label: 'Apri il caricamento torrent',
     },
   ];
+
+  function openDestination(destination) {
+    if (destination.path) {
+      window.location.assign(destination.path);
+      return;
+    }
+
+    view.set(destination.view);
+  }
 </script>
 
-<div class="page">
-  <header>
-    <div>
-      <span class="eyebrow">Casa · Serata film</span>
-      <h1>Ciao, {$currentUser.name}</h1>
-      <p class="subtitle">Cosa vuoi fare?</p>
-    </div>
-    <button class="link" on:click={() => currentUser.logout()}>esci</button>
-  </header>
+<div class="index-background">
+  <div class="page">
+    <header>
+      <div>
+        <span class="eyebrow">Casa · Serata film</span>
+        <h1>Ciao, {$currentUser.name}</h1>
+        <p class="subtitle">Cosa vuoi fare?</p>
+      </div>
+      <button class="link" on:click={() => currentUser.logout()}>esci</button>
+    </header>
 
-  <div class="destinations">
-    {#each destinations as destination (destination.view)}
-      <button
-        class="destination-card"
-        aria-label={destination.label}
-        on:click={() => view.set(destination.view)}
-      >
-        <span class="image-placeholder" aria-hidden="true"></span>
-        <span class="card-content">
-          <span class="card-title">{destination.title}</span>
-          <span class="card-description">{destination.description}</span>
-        </span>
-        <span class="card-arrow" aria-hidden="true">→</span>
-      </button>
-    {/each}
+    <div class="destinations">
+      {#each destinations as destination (destination.view || destination.path)}
+        <button
+          class="destination-card"
+          aria-label={destination.label}
+          on:click={() => openDestination(destination)}
+        >
+          <img class="destination-image" src={destination.image} alt="" aria-hidden="true" />
+          <span class="card-content">
+            <span class="card-title">{destination.title}</span>
+            <span class="card-description">{destination.description}</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </button>
+      {/each}
+    </div>
   </div>
 </div>
 
 <style>
+  .index-background {
+    min-height: 100vh;
+    background:
+      linear-gradient(rgba(18, 20, 28, 0.58), rgba(18, 20, 28, 0.72)),
+      url('/blacklodge.webp') center / cover no-repeat;
+  }
+
   header {
     display: flex;
     align-items: flex-start;
@@ -79,11 +99,11 @@
 
   .destination-card {
     width: 100%;
-    min-height: 132px;
+    min-height: 168px;
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 1rem;
+    gap: 1.25rem;
+    padding: 1.25rem;
     text-align: left;
     color: var(--text);
     background: var(--surface);
@@ -103,13 +123,12 @@
     outline-offset: 3px;
   }
 
-  .image-placeholder {
-    width: 96px;
-    height: 96px;
-    flex: 0 0 96px;
+  .destination-image {
+    width: 120px;
+    height: 120px;
+    flex: 0 0 120px;
     border-radius: 8px;
-    background: var(--surface-raised);
-    border: 1px solid var(--border);
+    object-fit: cover;
   }
 
   .card-content {
@@ -121,13 +140,13 @@
 
   .card-title {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.3rem;
     font-weight: 600;
   }
 
   .card-description {
     color: var(--text-dim);
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     line-height: 1.45;
   }
 
@@ -137,15 +156,16 @@
   }
 
   @media (max-width: 420px) {
-    .image-placeholder {
-      width: 72px;
-      height: 72px;
-      flex-basis: 72px;
+    .destination-image {
+      width: 88px;
+      height: 88px;
+      flex-basis: 88px;
     }
 
     .destination-card {
-      gap: 0.75rem;
-      padding: 0.75rem;
+      min-height: 136px;
+      gap: 0.9rem;
+      padding: 1rem;
     }
   }
 </style>

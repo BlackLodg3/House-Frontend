@@ -1,5 +1,4 @@
 <script>
-  import { view } from './stores.js';
   import { uploadApi } from './api_upload.js';
   import { searchRemoteMoviePreview } from './api_jellyfin.js';
 
@@ -97,7 +96,7 @@
 </script>
 
 <div class="page">
-  <button class="back" on:click={() => view.set('index')}>← Torna alla home</button>
+  <button class="back" on:click={() => window.location.assign('/')}>← Torna alla home</button>
 
   <span class="eyebrow">Aggiungi alla libreria</span>
   <h1>Carica un film</h1>
