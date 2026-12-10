@@ -10,7 +10,7 @@
       label: 'Apri la lista dei film',
     },
     {
-      path: '/torrent',
+      path: '/torrent/',
       image: '/james.webp',
       title: 'Qbittorrent',
       description: 'Vai alla webgui di qbittorrent',
