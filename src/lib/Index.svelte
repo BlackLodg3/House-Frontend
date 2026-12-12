@@ -30,6 +30,13 @@
       description: 'Vai alla pagina di jellyfin',
       label: 'Apri jellyfin',
     },
+    {
+      path: '/grafana/',
+      image: '/bob.webp',
+      title: 'Grafana',
+      description: 'Vai alla pagina di Grafana',
+      label: 'Apri grafana',
+    },
   ];
 
   function openDestination(destination) {
