@@ -25,7 +25,7 @@
     },
     {
       path: '/jellyfin/',
-      image: '/jellyfin.webp',
+      image: '/laura.webp',
       title: 'Jellyfin',
       description: 'Vai alla pagina di jellyfin',
       label: 'Apri jellyfin',
