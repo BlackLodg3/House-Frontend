@@ -14,7 +14,14 @@
       image: '/james.webp',
       title: 'Qbittorrent',
       description: 'Vai alla webgui di qbittorrent',
-      label: 'Apri il caricamento torrent',
+      label: 'Apri la webgui torrent',
+    },
+    {
+      path: '/monitor/',
+      image: '/albert.webp',
+      title: 'Monitor',
+      description: 'Vai alla pagina monitor del server',
+      label: 'Apri il monitor del server',
     },
   ];
 
