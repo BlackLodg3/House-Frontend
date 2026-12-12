@@ -23,6 +23,13 @@
       description: 'Vai alla pagina monitor del server',
       label: 'Apri il monitor del server',
     },
+    {
+      path: '/jellyfin/',
+      image: '/jellyfin.webp',
+      title: 'Jellyfin',
+      description: 'Vai alla pagina di jellyfin',
+      label: 'Apri jellyfin',
+    },
   ];
 
   function openDestination(destination) {
