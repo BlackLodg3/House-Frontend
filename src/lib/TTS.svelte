@@ -3,8 +3,8 @@
   import { speak, stop } from './api_tts.js';
 
   const voices = [
-    { id: 'it', label: 'Italiano' },
-    { id: 'en', label: 'English' },
+    { id: 'it_IT-paola-medium', label: 'Italiano (Paola)' },
+    { id: 'en_US-lessac-medium', label: 'English (Lessac)' },
   ];
   // the server accepts 3000 chars but only 4096 bytes of body, so stay under
   const MAX = 2000;
