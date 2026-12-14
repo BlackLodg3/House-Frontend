@@ -93,4 +93,8 @@ server {
         proxy_set_header Connection "upgrade";
     }
 
+    location /api/tts/ {
+        proxy_pass http://tts:3000/;
+        client_max_body_size 8k;
+    }
 }

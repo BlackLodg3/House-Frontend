@@ -10,6 +10,13 @@
       label: 'Apri la lista dei film',
     },
     {
+      view: 'tts',
+      image: '/diane.webp',   // add an image to /public, or reuse one for now
+      title: 'TTS',
+      description: 'Scrivi un messaggio e fallo leggere dal server.',
+      label: 'Apri la pagina TTS',
+    },
+    {
       path: '/torrent/',
       image: '/james.webp',
       title: 'Qbittorrent',

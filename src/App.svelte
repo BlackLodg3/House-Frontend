@@ -8,6 +8,7 @@
   import StrictnessInfo from './lib/StrictnessInfo.svelte';
   import Upload from './lib/Upload.svelte';
   import Index from './lib/Index.svelte';
+  import TTS from './lib/TTS.svelte';
 </script>
 
 <main>
@@ -27,6 +28,8 @@
     <Wheel />
   {:else if $view === 'winner'}
     <Winner />
+  {:else if $view === 'tts'}
+    <TTS />
   {/if}
 </main>
 
